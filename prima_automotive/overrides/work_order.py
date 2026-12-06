@@ -77,11 +77,13 @@ def before_insert(doc, method=None):
 	set_skip_transfer(doc)
 	set_sources(doc)
 	set_finished_good(doc)
+	set_so_item_fields(doc)
 
 
 def validate(doc, method=None):
 	set_sources(doc)
 	set_finished_good(doc)
+	set_so_item_fields(doc)
 
 
 def set_finished_good(doc):
@@ -102,3 +104,11 @@ def set_sources(doc):
 		# header source copies to every row, so set it only when all rows agree
 		doc.source_warehouse = sources.pop() if len(sources) == 1 else None
 
+
+def set_so_item_fields(doc):
+	if not doc.sales_order_item:
+		return
+	values = frappe.db.get_value("Sales Order Item", doc.sales_order_item, ["item_stamp", "item_finish"], as_dict=True) or {}
+	for field, value in values.items():
+		if not doc.get(field):
+			doc.set(field, value)

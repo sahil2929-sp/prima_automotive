@@ -25,6 +25,15 @@ CUSTOM_FIELDS = {
 		{"fieldname": "is_finished_good", "label": "Finished Good", "fieldtype": "Check",
 			"insert_after": "item_group", "read_only": 1, "in_standard_filter": 1,
 			"description": "Production item is in the Finished Goods item group"},
+		{"fieldname": "item_stamp", "label": "Item Stamp", "fieldtype": "Data", "insert_after": "production_plan",
+			"description": "Copied from the Sales Order item"},
+		{"fieldname": "item_finish", "label": "Item Finish", "fieldtype": "Select", "options": "\nSelf\nHDG",
+			"insert_after": "item_stamp", "description": "Copied from the Sales Order item"},
+	],
+	"Sales Order Item": [
+		{"fieldname": "item_stamp", "label": "Item Stamp", "fieldtype": "Data", "insert_after": "description"},
+		{"fieldname": "item_finish", "label": "Item Finish", "fieldtype": "Select", "options": "\nSelf\nHDG",
+			"insert_after": "item_stamp"},
 	],
 	"Item": [
 		{"fieldname": "standard", "label": "Standard", "fieldtype": "Data", "insert_after": "item_group",
