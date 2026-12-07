@@ -30,6 +30,20 @@ CUSTOM_FIELDS = {
 		{"fieldname": "item_finish", "label": "Item Finish", "fieldtype": "Select", "options": "\nSelf\nHDG",
 			"insert_after": "item_stamp", "description": "Copied from the Sales Order item"},
 	],
+	"Sales Order": [
+		{"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User",
+			"insert_after": "status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1,
+			"description": "User who submitted it; their signature prints as Authorised Signatory"},
+	],
+	"Purchase Order": [
+		{"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User",
+			"insert_after": "status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1,
+			"description": "User who submitted it; their signature prints as Authorised Signatory"},
+	],
+	"User": [
+		{"fieldname": "signature", "label": "Signature", "fieldtype": "Attach Image", "insert_after": "user_image",
+			"description": "Printed on documents this user approves (PO, MRN, Sales Order)"},
+	],
 	"Sales Order Item": [
 		{"fieldname": "item_stamp", "label": "Item Stamp", "fieldtype": "Data", "insert_after": "description"},
 		{"fieldname": "item_finish", "label": "Item Finish", "fieldtype": "Select", "options": "\nSelf\nHDG",
@@ -48,6 +62,9 @@ CUSTOM_FIELDS = {
 			"fetch_from": "item.standard", "read_only": 1, "in_list_view": 1, "in_standard_filter": 1},
 	],
 	"Purchase Receipt": [
+		{"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User",
+			"insert_after": "status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1,
+			"description": "User who submitted it; their signature prints as Authorised Signatory"},
 		{"fieldname": "po_received_percent", "label": "PO Received %", "fieldtype": "Percent",
 			"insert_after": "supplier_name", "read_only": 1, "no_copy": 1, "allow_on_submit": 1,
 			"description": "Share of the PO qty received up to this receipt; 90% or more counts as fully received"},
@@ -114,9 +131,16 @@ def after_migrate():
 		make_property_setter(doctype, None, "default_print_format", print_format, "Data",
 			for_doctype=True, validate_fields_for_doctype=False)
 	backfill_work_order_item_group()
+	set_default_logo()
 	move_field("Work Order", "production_plan", after="sales_order")
 	frappe.db.sql("""update `tabBOM` b join `tabItem` i on i.name = b.item
 		set b.item_group = i.item_group, b.standard = i.standard""")
+
+
+def set_default_logo():
+	"""Client logo on the prints, unless a logo was already uploaded on the Company."""
+	for company in frappe.get_all("Company", {"company_logo": ("is", "not set")}, pluck="name"):
+		frappe.db.set_value("Company", company, "company_logo", "/assets/prima_automotive/images/prima_logo.png")
 
 
 def move_field(doctype, fieldname, after):

@@ -311,8 +311,17 @@ doc_events = {
 		"before_validate": "prima_automotive.overrides.production_plan.before_validate",
 		"validate": "prima_automotive.overrides.production_plan.validate",
 	},
+	"Purchase Order": {
+		"on_submit": "prima_automotive.overrides.approval.set_approved_by",
+	},
+	"Sales Order": {
+		"on_submit": "prima_automotive.overrides.approval.set_approved_by",
+	},
 	"Purchase Receipt": {
-		"on_submit": "prima_automotive.overrides.purchase_receipt.on_submit",
+		"on_submit": [
+			"prima_automotive.overrides.purchase_receipt.on_submit",
+			"prima_automotive.overrides.approval.set_approved_by",
+		],
 		"before_cancel": "prima_automotive.overrides.purchase_receipt.before_cancel",
 		"on_cancel": "prima_automotive.overrides.purchase_receipt.on_cancel",
 	},
