@@ -73,6 +73,11 @@ def set_target_and_scrap(doc):
 
 def before_insert(doc, method=None):
 	"""Production Plan inserts WOs with ignore_validate, so fill warehouses here too."""
+	if doc.use_multi_level_bom:
+		# Production Plan explodes the FG WO to RM ("include exploded items"); keep it to the previous stage
+		doc.use_multi_level_bom = 0
+		doc.set("required_items", [])
+		doc.set_required_items()
 	set_target_and_scrap(doc)
 	set_skip_transfer(doc)
 	set_sources(doc)
