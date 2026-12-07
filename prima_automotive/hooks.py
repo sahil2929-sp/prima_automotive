@@ -311,6 +311,9 @@ doc_events = {
 		"before_validate": "prima_automotive.overrides.production_plan.before_validate",
 		"validate": "prima_automotive.overrides.production_plan.validate",
 	},
+	"Stock Reconciliation": {
+		"before_validate": "prima_automotive.overrides.stock_reconciliation.before_validate",
+	},
 	"Purchase Receipt": {
 		"on_submit": "prima_automotive.overrides.purchase_receipt.on_submit",
 		"before_cancel": "prima_automotive.overrides.purchase_receipt.before_cancel",
