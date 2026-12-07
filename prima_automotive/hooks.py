@@ -317,6 +317,9 @@ doc_events = {
 	"Sales Order": {
 		"on_submit": "prima_automotive.overrides.approval.set_approved_by",
 	},
+	"Stock Reconciliation": {
+		"before_validate": "prima_automotive.overrides.stock_reconciliation.before_validate",
+	},
 	"Purchase Receipt": {
 		"on_submit": [
 			"prima_automotive.overrides.purchase_receipt.on_submit",
