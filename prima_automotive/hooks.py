@@ -287,6 +287,7 @@ override_doctype_class = {
 doctype_list_js = {
 	"Purchase Receipt": "public/js/purchase_status.js",
 	"Purchase Order": "public/js/purchase_status.js",
+	"Sales Order": "public/js/sales_status.js",
 }
 doctype_js = {
 	"Purchase Order": "public/js/purchase_no_bill.js",
