@@ -292,6 +292,8 @@ doctype_js = {
 	"Purchase Order": "public/js/purchase_no_bill.js",
 	"Purchase Receipt": "public/js/purchase_no_bill.js",
 	"Work Order": "public/js/work_order.js",
+	"Sales Order": "public/js/sales_no_invoice.js",
+	"Delivery Note": "public/js/sales_no_invoice.js",
 	"Production Plan": "public/js/production_plan.js",
 }
 after_migrate = "prima_automotive.install.after_migrate"
