@@ -111,6 +111,32 @@ PROPERTY_SETTERS = [
 	("Purchase Receipt", "per_billed", "hidden", "1", "Check"),
 ]
 
+# Sales Orders and Delivery Notes carry no price or tax (no sales invoices either): hide them on the form
+SO_HIDDEN = [
+	"currency_and_price_list", "section_break_31", "taxes_section", "section_break_40", "section_break_43",
+	"totals_section", "base_totals_section", "section_break_efew", "sec_tax_breakup", "section_gst_breakup",
+	"pricing_rule_details", "payment_schedule_section", "per_billed",
+]
+SO_ITEM_HIDDEN = [
+	"section_break_16", "section_break_simple1", "section_break_24", "gst_details_section", "rate", "amount",
+	"price_list_rate", "item_tax_template", "gst_treatment", "is_free_item", "grant_commission", "billed_amt",
+	"valuation_rate", "gross_profit", "blanket_order_rate",
+]
+DN_HIDDEN = [
+	"currency_and_price_list", "section_break_31", "taxes_section", "section_break_41", "sec_tax_breakup",
+	"section_break_44", "section_break_49", "pricing_rule_details",
+]
+DN_ITEM_HIDDEN = [
+	"section_break_17", "section_break_1", "section_break_25", "rate", "amount", "price_list_rate",
+	"item_tax_template", "billed_amt", "incoming_rate",
+]
+PROPERTY_SETTERS += [("Delivery Note", f, "hidden", "1", "Check") for f in DN_HIDDEN]
+PROPERTY_SETTERS += [("Delivery Note Item", f, "hidden", "1", "Check") for f in DN_ITEM_HIDDEN]
+PROPERTY_SETTERS += [("Delivery Note Item", f, "in_list_view", "0", "Check") for f in ("rate", "amount")]
+PROPERTY_SETTERS += [("Sales Order", f, "hidden", "1", "Check") for f in SO_HIDDEN]
+PROPERTY_SETTERS += [("Sales Order Item", f, "hidden", "1", "Check") for f in SO_ITEM_HIDDEN]
+PROPERTY_SETTERS += [("Sales Order Item", f, "in_list_view", "0", "Check") for f in ("rate", "amount")]
+
 
 def after_migrate():
 	# Machine was a free-text field (machine_no); it is now a Workstation link (machine)
