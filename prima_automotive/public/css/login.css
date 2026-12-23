@@ -1,0 +1,132 @@
+/* Login page only. CSS decoration; the login form and its logic are Frappe's own. */
+body[data-path="login"] {
+	min-height: 100vh;
+	overflow-x: hidden;
+	/* red glow over a drifting blueprint grid */
+	background:
+		radial-gradient(ellipse at 75% 45%, rgba(210,35,42,.28), transparent 55%),
+		linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 44px 44px,
+		linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 44px 44px,
+		#121214;
+	animation: prima-grid 6s linear infinite;
+}
+body[data-path="login"] .page-card {
+	position: relative;
+	z-index: 2;
+	overflow: hidden;
+	background: #fff;
+	border-radius: 18px;
+	padding: 36px 32px;
+	box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08);
+	animation: prima-up .8s cubic-bezier(.2,.9,.3,1.3) both;
+}
+/* moving red stripe on top of the card */
+body[data-path="login"] .page-card::before {
+	content: "";
+	position: absolute;
+	top: 0; left: 0; right: 0;
+	height: 6px;
+	background: linear-gradient(90deg, #d2232a, #111, #d2232a) 0 0 / 200% 100%;
+	animation: prima-stripe 3s linear infinite;
+}
+body[data-path="login"] .page-card-head { align-items: center; text-align: center; animation: prima-up .6s .2s ease-out both; }
+body[data-path="login"] .page-card form { animation: prima-up .6s .35s ease-out both; }
+body[data-path="login"] .app-logo {
+	content: url("/assets/prima_automotive/images/prima_logo.png");
+	width: 160px !important;
+	height: 114px !important;
+	max-height: none !important;
+	object-fit: contain;
+}
+body[data-path="login"] .page-card input.form-control { height: 42px; border-radius: 10px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+body[data-path="login"] .page-card input.form-control:focus { border-color: #d2232a; box-shadow: 0 0 0 4px rgba(210,35,42,.16); transform: translateY(-1px); }
+body[data-path="login"] .page-card .es-button[data-variant="solid"] {
+	height: 44px;
+	border-radius: 10px;
+	color: #fff;
+	font-weight: 600;
+	background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%) 150% 0 / 250% 100%, #d2232a;
+	transition: transform .2s, box-shadow .2s;
+	animation: prima-shine 3.5s ease-in-out infinite;
+}
+body[data-path="login"] .page-card .es-button[data-variant="solid"]:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(210,35,42,.45); }
+
+/* gears (top left), road, car and rolling washer (bottom) */
+body[data-path="login"]::after,
+body[data-path="login"] .page-content-wrapper::before,
+body[data-path="login"] .page-content-wrapper::after,
+html:has(body[data-path="login"])::before,
+html:has(body[data-path="login"])::after {
+	content: "";
+	position: fixed;
+	pointer-events: none;
+}
+body[data-path="login"]::after {
+	width: 300px; height: 300px; left: -100px; top: -110px; opacity: .16;
+	background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27100%27%20height%3D%27100%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill%3D%27%23ffffff%27%20fill-rule%3D%27evenodd%27%20d%3D%27M90.0%2050.0L98.9%2053.1L98.0%2059.7L88.6%2060.4L84.6%2070.0L90.8%2077.1L86.8%2082.4L78.3%2078.3L70.0%2084.6L71.8%2093.9L65.6%2096.4L60.4%2088.6L50.0%2090.0L46.9%2098.9L40.3%2098.0L39.6%2088.6L30.0%2084.6L22.9%2090.8L17.6%2086.8L21.7%2078.3L15.4%2070.0L6.1%2071.8L3.6%2065.6L11.4%2060.4L10.0%2050.0L1.1%2046.9L2.0%2040.3L11.4%2039.6L15.4%2030.0L9.2%2022.9L13.2%2017.6L21.7%2021.7L30.0%2015.4L28.2%206.1L34.4%203.6L39.6%2011.4L50.0%2010.0L53.1%201.1L59.7%202.0L60.4%2011.4L70.0%2015.4L77.1%209.2L82.4%2013.2L78.3%2021.7L84.6%2030.0L93.9%2028.2L96.4%2034.4L88.6%2039.6zM50%2034a16%2016%200%201%200%20.01%200z%27/%3E%3C/svg%3E") center / contain no-repeat;
+	animation: prima-spin 24s linear infinite;
+}
+body[data-path="login"] .page-content-wrapper::before {
+	width: 160px; height: 160px; left: 160px; top: 80px; opacity: .6;
+	background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27100%27%20height%3D%27100%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20fill%3D%27%23d2232a%27%20fill-rule%3D%27evenodd%27%20d%3D%27M90.0%2050.0L98.9%2053.1L98.0%2059.7L88.6%2060.4L84.6%2070.0L90.8%2077.1L86.8%2082.4L78.3%2078.3L70.0%2084.6L71.8%2093.9L65.6%2096.4L60.4%2088.6L50.0%2090.0L46.9%2098.9L40.3%2098.0L39.6%2088.6L30.0%2084.6L22.9%2090.8L17.6%2086.8L21.7%2078.3L15.4%2070.0L6.1%2071.8L3.6%2065.6L11.4%2060.4L10.0%2050.0L1.1%2046.9L2.0%2040.3L11.4%2039.6L15.4%2030.0L9.2%2022.9L13.2%2017.6L21.7%2021.7L30.0%2015.4L28.2%206.1L34.4%203.6L39.6%2011.4L50.0%2010.0L53.1%201.1L59.7%202.0L60.4%2011.4L70.0%2015.4L77.1%209.2L82.4%2013.2L78.3%2021.7L84.6%2030.0L93.9%2028.2L96.4%2034.4L88.6%2039.6zM50%2034a16%2016%200%201%200%20.01%200z%27/%3E%3C/svg%3E") center / contain no-repeat;
+	animation: prima-spin 12s linear infinite reverse;
+}
+html:has(body[data-path="login"])::after {
+	left: 0; right: 0; bottom: 0; height: 46px;
+	background:
+		repeating-linear-gradient(90deg, #e8e8e8 0 40px, transparent 40px 80px) 0 22px / 80px 4px repeat-x,
+		#08080a;
+	border-top: 2px solid #3a3a3f;
+	animation: prima-road .5s linear infinite;
+}
+html:has(body[data-path="login"])::before {
+	z-index: 1;
+	width: 176px; height: 64px; left: 0; bottom: 18px;
+	background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%2780%27%20viewBox%3D%270%200%20220%2080%27%3E%3Cpath%20fill%3D%27%23d2232a%27%20d%3D%27M6%2062V46q2-9%2016-12l34-5%2028-20q6-4%2014-4h38q10%200%2018%208l20%2018%2030%207q12%203%2012%2014v10z%27/%3E%3Cpath%20fill%3D%27%23cfe3f2%27%20opacity%3D%27.85%27%20d%3D%27M66%2030l24-17q3-2%207-2h16v19zM120%2011h16q7%200%2012%205l15%2014h-43z%27/%3E%3Cpath%20fill%3D%27%23ffd76a%27%20d%3D%27M204%2045l10%203v7h-10z%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2762%27%20r%3D%2716%27%20fill%3D%27%230b0b0c%27%20stroke%3D%27%238b8e94%27%20stroke-width%3D%273%27/%3E%3Cg%20stroke%3D%27%23d7d9dd%27%20stroke-width%3D%272.5%27%3E%3Cpath%20d%3D%27M52%2062L62.0%2062.0%27/%3E%3Cpath%20d%3D%27M52%2062L57.0%2070.7%27/%3E%3Cpath%20d%3D%27M52%2062L47.0%2070.7%27/%3E%3Cpath%20d%3D%27M52%2062L42.0%2062.0%27/%3E%3Cpath%20d%3D%27M52%2062L47.0%2053.3%27/%3E%3Cpath%20d%3D%27M52%2062L57.0%2053.3%27/%3E%3CanimateTransform%20attributeName%3D%27transform%27%20type%3D%27rotate%27%20from%3D%270%2052%2062%27%20to%3D%27360%2052%2062%27%20dur%3D%27.6s%27%20repeatCount%3D%27indefinite%27/%3E%3C/g%3E%3Ccircle%20cx%3D%27168%27%20cy%3D%2762%27%20r%3D%2716%27%20fill%3D%27%230b0b0c%27%20stroke%3D%27%238b8e94%27%20stroke-width%3D%273%27/%3E%3Cg%20stroke%3D%27%23d7d9dd%27%20stroke-width%3D%272.5%27%3E%3Cpath%20d%3D%27M168%2062L178.0%2062.0%27/%3E%3Cpath%20d%3D%27M168%2062L173.0%2070.7%27/%3E%3Cpath%20d%3D%27M168%2062L163.0%2070.7%27/%3E%3Cpath%20d%3D%27M168%2062L158.0%2062.0%27/%3E%3Cpath%20d%3D%27M168%2062L163.0%2053.3%27/%3E%3Cpath%20d%3D%27M168%2062L173.0%2053.3%27/%3E%3CanimateTransform%20attributeName%3D%27transform%27%20type%3D%27rotate%27%20from%3D%270%20168%2062%27%20to%3D%27360%20168%2062%27%20dur%3D%27.6s%27%20repeatCount%3D%27indefinite%27/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+	animation: prima-drive 9s linear infinite;
+}
+body[data-path="login"] .page-content-wrapper::after {
+	z-index: 1;
+	width: 40px; height: 40px; left: 0; bottom: 22px; border-radius: 50%;
+	/* washer with one bright spot so the rolling shows */
+	background: radial-gradient(circle at 50% 13%, #fff 0 3px, transparent 4px),
+		radial-gradient(circle, transparent 0 9px, #b9bcc2 10px 19px, transparent 20px);
+	animation: prima-roll 9s .9s linear infinite backwards;
+}
+
+@media (min-width: 1100px) {
+	body[data-path="login"] .page-card { left: 20vw; }
+	body[data-path="login"]::before {
+		content: "";
+		position: fixed;
+		left: 7vw; top: calc(50% - 160px);
+		width: 500px; height: 280px;
+		background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27500%27%20height%3D%27280%27%20viewBox%3D%270%200%20500%20280%27%3E%3Cg%20font-family%3D%27Inter%2CSegoe%20UI%2CArial%2Csans-serif%27%3E%3Crect%20y%3D%274%27%20width%3D%2756%27%20height%3D%276%27%20rx%3D%273%27%20fill%3D%27%23d2232a%27/%3E%3Ctext%20y%3D%2780%27%20font-size%3D%2762%27%20font-weight%3D%27800%27%20fill%3D%27%23fff%27%20letter-spacing%3D%272%27%3EPRIMA%3C/text%3E%3Ctext%20y%3D%27132%27%20font-size%3D%2740%27%20font-weight%3D%27300%27%20fill%3D%27%23d9dade%27%20letter-spacing%3D%279%27%3EAUTOMOTIVE%3C/text%3E%3Ctext%20y%3D%27180%27%20font-size%3D%2718%27%20fill%3D%27%23a9abb1%27%3EPrecision%20washers.%20Stock%20and%20production%2C%20in%20one%20place.%3C/text%3E%3Crect%20x%3D%270%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27none%27%20stroke%3D%27%23555%27/%3E%3Crect%20x%3D%270%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27%23d2232a%27%20opacity%3D%270%27%3E%3Canimate%20attributeName%3D%27opacity%27%20values%3D%270%3B1%3B1%3B0%3B0%27%20keyTimes%3D%270%3B.05%3B.22%3B.27%3B1%27%20dur%3D%276s%27%20begin%3D%270.0s%27%20repeatCount%3D%27indefinite%27/%3E%3C/rect%3E%3Ctext%20x%3D%2756%27%20y%3D%27256%27%20font-size%3D%2715%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3ECutting%3C/text%3E%3Cpath%20d%3D%27M115%20251h9%27%20stroke%3D%27%23777%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%27128%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27none%27%20stroke%3D%27%23555%27/%3E%3Crect%20x%3D%27128%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27%23d2232a%27%20opacity%3D%270%27%3E%3Canimate%20attributeName%3D%27opacity%27%20values%3D%270%3B1%3B1%3B0%3B0%27%20keyTimes%3D%270%3B.05%3B.22%3B.27%3B1%27%20dur%3D%276s%27%20begin%3D%271.5s%27%20repeatCount%3D%27indefinite%27/%3E%3C/rect%3E%3Ctext%20x%3D%27184%27%20y%3D%27256%27%20font-size%3D%2715%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3EBoring%3C/text%3E%3Cpath%20d%3D%27M243%20251h9%27%20stroke%3D%27%23777%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%27256%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27none%27%20stroke%3D%27%23555%27/%3E%3Crect%20x%3D%27256%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27%23d2232a%27%20opacity%3D%270%27%3E%3Canimate%20attributeName%3D%27opacity%27%20values%3D%270%3B1%3B1%3B0%3B0%27%20keyTimes%3D%270%3B.05%3B.22%3B.27%3B1%27%20dur%3D%276s%27%20begin%3D%273.0s%27%20repeatCount%3D%27indefinite%27/%3E%3C/rect%3E%3Ctext%20x%3D%27312%27%20y%3D%27256%27%20font-size%3D%2715%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3EStamping%3C/text%3E%3Cpath%20d%3D%27M371%20251h9%27%20stroke%3D%27%23777%27%20stroke-width%3D%272%27/%3E%3Crect%20x%3D%27384%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27none%27%20stroke%3D%27%23555%27/%3E%3Crect%20x%3D%27384%27%20y%3D%27232%27%20width%3D%27112%27%20height%3D%2738%27%20rx%3D%2719%27%20fill%3D%27%23d2232a%27%20opacity%3D%270%27%3E%3Canimate%20attributeName%3D%27opacity%27%20values%3D%270%3B1%3B1%3B0%3B0%27%20keyTimes%3D%270%3B.05%3B.22%3B.27%3B1%27%20dur%3D%276s%27%20begin%3D%274.5s%27%20repeatCount%3D%27indefinite%27/%3E%3C/rect%3E%3Ctext%20x%3D%27440%27%20y%3D%27256%27%20font-size%3D%2715%27%20fill%3D%27%23fff%27%20text-anchor%3D%27middle%27%3EChamfering%3C/text%3E%3C/g%3E%3C/svg%3E") no-repeat;
+		animation: prima-in .9s ease-out both;
+	}
+}
+
+@media (max-width: 575px) {
+	/* phone: a floating card, leaving room for the road below it */
+	body[data-path="login"] .page-content-wrapper { min-height: 100svh; padding: 16px 0 84px; display: flex; flex-direction: column; justify-content: center; }
+	body[data-path="login"] .page-card { min-height: 0; max-width: calc(100% - 24px); margin: 0 auto; padding: 24px 20px; border-radius: 18px; }
+	body[data-path="login"] .app-logo { width: 120px !important; height: 86px !important; }
+	body[data-path="login"]::after { width: 170px; height: 170px; left: -70px; top: -70px; }
+	body[data-path="login"] .page-content-wrapper::before { width: 80px; height: 80px; left: 82px; top: -18px; }
+}
+
+@keyframes prima-grid { to { background-position: 0 0, 44px 44px, 44px 44px, 0 0; } }
+@keyframes prima-spin { to { transform: rotate(360deg); } }
+@keyframes prima-road { to { background-position: -80px 22px, 0 0; } }
+@keyframes prima-drive { from { transform: translateX(-200px); } to { transform: translateX(calc(100vw + 200px)); } }
+@keyframes prima-roll { from { transform: translateX(-200px) rotate(0); } to { transform: translateX(calc(100vw + 200px)) rotate(2400deg); } }
+@keyframes prima-stripe { to { background-position: -200% 0; } }
+@keyframes prima-up { from { opacity: 0; translate: 0 30px; } }
+@keyframes prima-in { from { opacity: 0; translate: -50px 0; } }
+@keyframes prima-shine { 60%, to { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+	body[data-path="login"], body[data-path="login"] *, body[data-path="login"] *::before, body[data-path="login"]::before, body[data-path="login"]::after,
+	html:has(body[data-path="login"])::after { animation: none !important; }
+	html:has(body[data-path="login"])::before, body[data-path="login"] .page-content-wrapper::after { display: none; }
+}
