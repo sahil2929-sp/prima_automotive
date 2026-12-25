@@ -22,6 +22,12 @@ frappe.ui.form.on("Production Plan", {
 	onload: set_sub_assembly_warehouse,
 	company: set_sub_assembly_warehouse,
 	get_items: auto_sub_assembly,
+	// finished-good stock is deducted while fetching rows, so fetch them again
+	skip_available_sub_assembly_item(frm) {
+		if (frm.doc.get_items_from === "Sales Order" && (frm.doc.sales_orders || []).length) {
+			frm.trigger("get_items");
+		}
+	},
 	combine_items: auto_sub_assembly,
 	po_items_remove: auto_sub_assembly,
 });

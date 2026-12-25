@@ -1,6 +1,8 @@
 import frappe
-from frappe.utils import cint
+from frappe.utils import cint, flt
 from erpnext.manufacturing.doctype.production_plan.production_plan import ProductionPlan
+
+from prima_automotive.overrides.work_order import item_warehouse
 
 STAGE_ORDER = ["Cutting", "Boring", "Stamping"]
 
@@ -8,6 +10,38 @@ STAGE_ORDER = ["Cutting", "Boring", "Stamping"]
 class PrimaProductionPlan(ProductionPlan):
 	"""Work Orders follow the shop floor, one finished good at a time:
 	item 1 Cutting > Boring > Stamping > FG, then item 2 ..., so WO numbers read in sequence."""
+
+	def get_so_items(self):
+		super().get_so_items()
+		if self.skip_available_sub_assembly_item:
+			self.deduct_finished_stock()
+
+	def deduct_finished_stock(self):
+		"""ERPNext nets stock only for sub-assemblies; do the same for the finished good.
+		Done once when rows are fetched, so saving again never deducts twice."""
+		# shortcut: stock in hand is not reserved, two plans made before dispatch both count it
+		available, rows = {}, []
+		for row in self.po_items:
+			key = (row.item_code, item_warehouse(row.item_code, self.company) or row.warehouse)
+			if key not in available:
+				bin_qty = frappe.db.get_value("Bin", {"item_code": key[0], "warehouse": key[1]}, "actual_qty")
+				available[key] = max(flt(bin_qty), 0)
+			used = min(available[key], flt(row.planned_qty))
+			if used:
+				available[key] -= used
+				row.planned_qty = flt(row.planned_qty) - used
+				frappe.msgprint(
+					frappe._("{0}: {1} taken from stock, {2} to manufacture").format(row.item_code, used, row.planned_qty),
+					alert=True,
+				)
+			if row.planned_qty > 0:
+				rows.append(row)
+		for idx, row in enumerate(rows, 1):
+			row.idx = idx
+		if not rows:
+			frappe.msgprint(frappe._("Full quantity is available in stock, nothing to manufacture."))
+		self.po_items = rows
+		self.calculate_total_planned_qty()
 
 	@frappe.whitelist()  # the form's Create > Work Order button calls this
 	def make_work_order(self):
