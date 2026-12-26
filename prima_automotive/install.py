@@ -31,6 +31,7 @@ CUSTOM_FIELDS = {
 			"insert_after": "item_stamp", "description": "Copied from the Sales Order item"},
 	],
 	"Sales Order": [
+		{"fieldname": "order_ref_no", "label": "Order Reference Number", "fieldtype": "Data", "insert_after": "delivery_date"},
 		{"fieldname": "approved_by", "label": "Approved By", "fieldtype": "Link", "options": "User",
 			"insert_after": "status", "read_only": 1, "no_copy": 1, "allow_on_submit": 1,
 			"description": "User who submitted it; their signature prints as Authorised Signatory"},
